@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Basic Calc</h1>
+<p id="area_resp"> </p><br>
+<p id="peri_resp"> </p>
+
+<script>
+  var len_value = 1;
+  document.getElementById("area_resp").innerHTML = 100*100;
+  document.getElementById("peri_resp").innerHTML = len_value * 4;
+
+</script>
+</body>
+</html>

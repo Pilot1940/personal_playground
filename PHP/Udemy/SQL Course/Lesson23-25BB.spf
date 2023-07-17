@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ContentFilters</key>
+	<dict/>
+	<key>auto_connect</key>
+	<true/>
+	<key>data</key>
+	<dict>
+		<key>connection</key>
+		<dict>
+			<key>database</key>
+			<string>sakila</string>
+			<key>host</key>
+			<string>127.0.0.1</string>
+			<key>kcid</key>
+			<string>-256907522875796347</string>
+			<key>name</key>
+			<string>Local MAMP</string>
+			<key>rdbms_type</key>
+			<string>mysql</string>
+			<key>sslCACertFileLocation</key>
+			<string></string>
+			<key>sslCACertFileLocationEnabled</key>
+			<integer>0</integer>
+			<key>sslCertificateFileLocation</key>
+			<string></string>
+			<key>sslCertificateFileLocationEnabled</key>
+			<integer>0</integer>
+			<key>sslKeyFileLocation</key>
+			<string></string>
+			<key>sslKeyFileLocationEnabled</key>
+			<integer>0</integer>
+			<key>type</key>
+			<string>SPTCPIPConnection</string>
+			<key>useSSL</key>
+			<integer>0</integer>
+			<key>user</key>
+			<string>root</string>
+		</dict>
+		<key>session</key>
+		<dict>
+			<key>connectionEncoding</key>
+			<string>utf8</string>
+			<key>contentFilter</key>
+			<dict/>
+			<key>contentPageNumber</key>
+			<integer>1</integer>
+			<key>contentSelection</key>
+			<data>
+			YnBsaXN0MDDUAQIDBAUGPT5YJHZlcnNpb25YJG9iamVjdHNZJGFy
+			Y2hpdmVyVCR0b3ASAAGGoK4HCBUWFxgZHSQpLTI1OlUkbnVsbNMJ
+			CgsMEBRXTlMua2V5c1pOUy5vYmplY3RzViRjbGFzc6MNDg+AAoAD
+			gASjERITgAWABoAIgA1UdHlwZVRyb3dzVGtleXNfECZTZWxlY3Rp
+			b25EZXRhaWxUeXBlUHJpbWFyeUtleWVkRGV0YWlsc9MJCgsaGxyg
+			oIAH0h4fICFaJGNsYXNzbmFtZVgkY2xhc3Nlc18QE05TTXV0YWJs
+			ZURpY3Rpb25hcnmjICIjXE5TRGljdGlvbmFyeVhOU09iamVjdNIK
+			CyUooiYngAmAC4AM0gsqKyxZTlMuc3RyaW5ngApXZmlsbV9pZNIe
+			Hy4vXxAPTlNNdXRhYmxlU3RyaW5noy4wMVhOU1N0cmluZ1hOU09i
+			amVjdNILKis0gApbY2F0ZWdvcnlfaWTSHh82N15OU011dGFibGVB
+			cnJheaM2ODlXTlNBcnJheVhOU09iamVjdNIeHyI7oiI8WE5TT2Jq
+			ZWN0XxAPTlNLZXllZEFyY2hpdmVy0T9AVGRhdGGAAQAIABEAGgAj
+			AC0AMgA3AEYATABTAFsAZgBtAHEAcwB1AHcAewB9AH8AgQCDAIgA
+			jQCSALsAwgDDAMQAxgDLANYA3wD1APkBBgEPARQBFwEZARsBHQEi
+			ASwBLgE2ATsBTQFRAVoBYwFoAWoBdgF7AYoBjgGWAZ8BpAGnAbAB
+			wgHFAcoAAAAAAAACAQAAAAAAAABBAAAAAAAAAAAAAAAAAAABzA==
+			</data>
+			<key>contentSortColIsAsc</key>
+			<true/>
+			<key>contentViewport</key>
+			<string>{{0, 0}, {1372, 815}}</string>
+			<key>isToolbarVisible</key>
+			<true/>
+			<key>table</key>
+			<string>film_category</string>
+			<key>view</key>
+			<string>SP_VIEW_CUSTOMQUERY</string>
+			<key>windowVerticalDividerPosition</key>
+			<real>293</real>
+		</dict>
+	</dict>
+	<key>encrypted</key>
+	<false/>
+	<key>format</key>
+	<string>connection</string>
+	<key>queryFavorites</key>
+	<array/>
+	<key>queryHistory</key>
+	<array>
+		<string>SELECT 
+i.`store_id` as "Store", f.`rating` as "Movie Rating",sum(p.`amount`) as "Total Revenue"
+FROM 
+film f, payment p, inventory i, rental r
+WHERE 
+p.`rental_id` = r.`rental_id`
+AND r.`inventory_id` = i.`inventory_id`
+AND i.`film_id` = f.`film_id`
+AND i.`store_id` = 1
+AND f.`rating` in ("R", "PG-13")
+AND r.`rental_date` between "2005-06-08" and "2005-07-19"
+GROUP BY 
+1,2
+ORDER BY 
+3 desc</string>
+		<string>SELECT 
+i.`store_id` as "Store", f.`rating` as "Movie Rating",sum(p.`amount`) as "Total Revenue"
+FROM 
+film f, payment p, inventory i, rental r
+WHERE 
+p.`rental_id` = r.`rental_id`
+AND r.`inventory_id` = i.`inventory_id`
+AND i.`film_id` = f.`film_id`
+AND i.`store_id` = 1
+AND f.`rating` in ("R", "PG-13")
+AND r.`rental_date` between "2005-06-08" and "2005-07-19"
+GROUP BY 
+1,2
+ORDER BY 
+3</string>
+		<string>SELECT 
+i.store as "Store", f.`rating` as "Movie Rating",sum(p.`amount`) as "Total Revenue"
+FROM 
+film f, payment p, inventory i, rental r
+WHERE 
+p.`rental_id` = r.`rental_id`
+AND r.`inventory_id` = i.`inventory_id`
+AND i.`film_id` = f.`film_id`
+AND i.`store_id` = 1
+AND f.`rating` in ("R", "PG-13")
+AND r.`rental_date` between "2005-06-08" and "2005-07-19"
+GROUP BY 
+1</string>
+		<string>SELECT 
+i.store as "Store", f.`rating` as "Movie Rating",sum(p.`amount`) as "Total Revenue"
+FROM 
+film f, payment p, inventory i, rental r
+WHERE 
+p.`rental_id` = r.`rental_id`
+AND r.`inventory_id` = i.`inventory_id`
+AND i.`film_id` = f.`film_id`
+AND i.`store_id` = 1
+AND f.`rating` in ("R", "PG-13")
+AND
+GROUP BY 
+1</string>
+		<string>SELECT 
+f.`rating`,sum(p.`amount`)
+FROM 
+film f, payment p, inventory i, rental r
+WHERE 
+p.`rental_id` = r.`rental_id`
+AND r.`inventory_id` = i.`inventory_id`
+AND i.`film_id` = f.`film_id`
+AND i.`store_id` = 1
+AND f.`rating` in ("R", "PG-13")
+GROUP BY 
+1</string>
+		<string>SELECT 
+f.`rating`,sum(p.`amount`)
+FROM 
+film f, payment p, inventory i, rental r
+WHERE 
+p.`rental_id` = r.`rental_id`
+AND r.`inventory_id` = i.`inventory_id`
+AND i.`film_id` = f.`film_id`
+AND f.`rating` in ("R", "PG-13")
+GROUP BY 
+1</string>
+		<string>SELECT 
+r.`customer_id`, count(r.`rental_id`) "# of Rentals"
+FROM 
+rental r 
+group by 1
+HAVING count(r.`rental_id`) &gt;=3</string>
+		<string>#Users having rented at least 3 times V2
+
+SELECT 
+r.`customer_id`, count(r.`rental_id`) "# of Rentals"
+FROM 
+rental r 
+group by 1
+#HAVING count(r.`rental_id`) &gt;=3</string>
+		<string>SELECT 
+r.`customer_id`, count(r.`rental_id`) "# of Rentals"
+FROM 
+rental r 
+HAVING count(r.`rental_id`) &gt;=3</string>
+		<string>#Users having rented at least 3 times V2
+
+SELECT 
+r.`customer_id`, count(r.`rental_id`) "# of Rentals"
+FROM 
+rental r
+WHERE 
+HAVING count(r.`rental_id`) &gt;=3</string>
+		<string>SELECT 
+r.`customer_id`, count(r.`rental_id`) "# of Rentals"
+FROM 
+rental r
+WHERE 
+HAVING count(r.`rental_id`) &gt;=3</string>
+		<string>SELECT 
+concat (c.`first_name`," ", c.`last_name`) as "Customer Name", count(r.`rental_id`) "# of Rentals"
+FROM 
+rental r, customer c
+WHERE 
+r.`customer_id` = c.`customer_id`
+HAVING count(r.`rental_id`) &gt;=3
+GROUP BY 
+1</string>
+		<string>SELECT 
+concat (c.`first_name`," ", c.`last_name`) as "Customer Name", count(r.`rental_id`) "# of Rentals"
+FROM 
+rental r, customer c
+WHERE 
+r.`customer_id` = c.`customer_id`
+HAVING count(r.`rental_id`) &gt;=3</string>
+		<string>SELECT 
+concat (c.`first_name`," ", c.`last_name`) as "Customer Name", count(r.`rental_id`) "# of Rentals"
+FROM 
+rental r, customer c
+WHERE 
+r.`customer_id` = c.`customer_id`
+AND 2 &gt;3</string>
+		<string>SELECT 
+concat (c.`first_name`," ", c.`last_name`) as "Customer Name", count(r.`rental_id`) "# of Rentals"
+FROM 
+rental r, customer c
+WHERE 
+r.`customer_id` = c.`customer_id`</string>
+		<string>SELECT 
+concat (c.`first_name`," ", c.`last_name`), count(r.`rental_id`)
+FROM 
+rental r, customer c
+WHERE 
+r.`customer_id` = c.`customer_id`</string>
+		<string>SELECT 
+concat (c.`first_name`," ", c.`last_name`), count(r.`rental_id`)
+FROM 
+rental r, customer c
+WHERE 
+r.`customer_id` = c.`customer_id`
+AND count(r.`rental_id`) &gt;3</string>
+		<string>#Comparison 
+#Users having rented at least 3 times
+
+SELECT 
+concat (c.`first_name`," ", c.`last_name`), count(r.`rental_id`)
+FROM 
+rental r, customer c
+WHERE 
+r.`customer_id` = c.`customer_id`
+AND count(r.`rental_id`) &gt;3</string>
+		<string>SELECT 
+concat (c.`first_name`," ", c.`last_name`), COUNT(r.`rental_id`)
+FROM 
+rental r, customer c
+WHERE 
+r.`customer_id` = c.`customer_id`
+AND count(r.`rental_id`) &gt;3</string>
+		<string>SELECT 
+ c.name as category, count(r.`rental_id`) as Rentals
+FROM 
+ rental r, inventory i, film f, `film_category` fc, `category` c
+WHERE 
+ r.`inventory_id` = i.`inventory_id`
+ AND i.`film_id` = f.`film_id`
+ AND f.`film_id`= fc.`film_id`
+ AND fc.`category_id` = c.`category_id`
+ #AND c.`name` in ("Comedy","Sports","Family")
+ GROUP BY
+ 1</string>
+	</array>
+	<key>rdbms_type</key>
+	<string>mysql</string>
+	<key>rdbms_version</key>
+	<string>5.6.38</string>
+	<key>version</key>
+	<integer>1</integer>
+</dict>
+</plist>

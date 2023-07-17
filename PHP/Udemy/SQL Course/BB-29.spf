@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ContentFilters</key>
+	<dict/>
+	<key>auto_connect</key>
+	<true/>
+	<key>data</key>
+	<dict>
+		<key>connection</key>
+		<dict>
+			<key>database</key>
+			<string>sakila</string>
+			<key>host</key>
+			<string>127.0.0.1</string>
+			<key>kcid</key>
+			<string>-256907522875796347</string>
+			<key>name</key>
+			<string>Local MAMP</string>
+			<key>rdbms_type</key>
+			<string>mysql</string>
+			<key>sslCACertFileLocation</key>
+			<string></string>
+			<key>sslCACertFileLocationEnabled</key>
+			<integer>0</integer>
+			<key>sslCertificateFileLocation</key>
+			<string></string>
+			<key>sslCertificateFileLocationEnabled</key>
+			<integer>0</integer>
+			<key>sslKeyFileLocation</key>
+			<string></string>
+			<key>sslKeyFileLocationEnabled</key>
+			<integer>0</integer>
+			<key>type</key>
+			<string>SPTCPIPConnection</string>
+			<key>useSSL</key>
+			<integer>0</integer>
+			<key>user</key>
+			<string>root</string>
+		</dict>
+		<key>session</key>
+		<dict>
+			<key>connectionEncoding</key>
+			<string>utf8</string>
+			<key>contentPageNumber</key>
+			<integer>1</integer>
+			<key>contentSelection</key>
+			<data>
+			YnBsaXN0MDDUAQIDBAUGOTpYJHZlcnNpb25YJG9iamVjdHNZJGFy
+			Y2hpdmVyVCR0b3ASAAGGoK0HCBUWFxgZHSQoLDE2VSRudWxs0wkK
+			CwwQFFdOUy5rZXlzWk5TLm9iamVjdHNWJGNsYXNzow0OD4ACgAOA
+			BKMREhOABYAGgAiADFR0eXBlVHJvd3NUa2V5c18QJlNlbGVjdGlv
+			bkRldGFpbFR5cGVQcmltYXJ5S2V5ZWREZXRhaWxz0wkKCxobHKCg
+			gAfSHh8gIVokY2xhc3NuYW1lWCRjbGFzc2VzXxATTlNNdXRhYmxl
+			RGljdGlvbmFyeaMgIiNcTlNEaWN0aW9uYXJ5WE5TT2JqZWN00goL
+			JSehJoAJgAvSCykqK1lOUy5zdHJpbmeACltjdXN0b21lcl9pZNIe
+			Hy0uXxAPTlNNdXRhYmxlU3RyaW5noy0vMFhOU1N0cmluZ1hOU09i
+			amVjdNIeHzIzXk5TTXV0YWJsZUFycmF5ozI0NVdOU0FycmF5WE5T
+			T2JqZWN00h4fIjeiIjhYTlNPYmplY3RfEA9OU0tleWVkQXJjaGl2
+			ZXLROzxUZGF0YYABAAgAEQAaACMALQAyADcARQBLAFIAWgBlAGwA
+			cAByAHQAdgB6AHwAfgCAAIIAhwCMAJEAugDBAMIAwwDFAMoA1QDe
+			APQA+AEFAQ4BEwEVARcBGQEeASgBKgE2ATsBTQFRAVoBYwFoAXcB
+			ewGDAYwBkQGUAZ0BrwGyAbcAAAAAAAACAQAAAAAAAAA9AAAAAAAA
+			AAAAAAAAAAABuQ==
+			</data>
+			<key>contentSortColIsAsc</key>
+			<true/>
+			<key>contentViewport</key>
+			<string>{{0, 0}, {1387, 815}}</string>
+			<key>isToolbarVisible</key>
+			<true/>
+			<key>queries</key>
+			<string>#Temp table of all active customers - purchase in 60 days 
+drop TEMPORARY table if exists activeUsers; 
+create TEMPORARY table activeUsers 
+select 
+c.*,
+a.phone
+from 
+customer c 
+	JOIN address a on a.`address_id` = c.`address_id`
+where 
+	c.`active` = 1;
+
+
+# atleast 30 rentals 
+drop TEMPORARY table if exists rewardUser; 
+create TEMPORARY table rewardUser
+select 
+r.`customer_id`,
+count(r.`rental_id`) as num_rentals,
+max(`rental_date`)
+
+from 
+rental r
+
+Group by 
+1
+
+Having num_rentals &gt;=30;  
+
+
+#BB1 - Reward users who are also active users (CID, EMIAL, Name)
+
+SELECT 
+a.`customer_id` as CustomerID,
+a.`email` as Email,
+CONCAT(a.`first_name`,"  ", a.`last_name`) as Name,
+r.num_rentals,
+a.`active` as ActiveUser
+FROM 
+activeUsers a JOIN rewardUser r on a.`customer_id` = r.`customer_id`
+Group by 1; 
+
+
+#BB2 - ALL reward users (CID, EMIAL, Name PHONE )
+
+
+SELECT
+r.`customer_id`,
+c.`email`,
+a.`phone`
+FROM 
+rewardUser r 
+	JOIN customer c on r.`customer_id` = c.`customer_id`
+	LEFT JOIN activeUsers a on a.`customer_id` = r.`customer_id`
+	
+GROUP BY 1; 
+</string>
+			<key>table</key>
+			<string>customer</string>
+			<key>view</key>
+			<string>SP_VIEW_CUSTOMQUERY</string>
+			<key>windowVerticalDividerPosition</key>
+			<real>293</real>
+		</dict>
+	</dict>
+	<key>encrypted</key>
+	<false/>
+	<key>format</key>
+	<string>connection</string>
+	<key>queryFavorites</key>
+	<array/>
+	<key>queryHistory</key>
+	<array>
+		<string>SELECT
+r.`customer_id`,
+c.`email`,
+a.`phone`
+FROM 
+rewardUser r 
+	JOIN customer c on r.`customer_id` = c.`customer_id`
+	LEFT JOIN activeUsers a on a.`customer_id` = r.`customer_id`
+	
+GROUP BY 1</string>
+		<string>select 
+r.`customer_id`,
+count(r.`rental_id`) as num_rentals,
+max(`rental_date`)
+
+from 
+rental r
+
+Group by 
+1
+
+Having num_rentals &gt;=30</string>
+		<string>SELECT 
+a.`customer_id` as CustomerID,
+a.`email` as Email,
+CONCAT(a.`first_name`,"  ", a.`last_name`) as Name,
+r.num_rentals,
+a.`active` as ActiveUser
+FROM 
+activeUsers a JOIN rewardUser r on a.`customer_id` = r.`customer_id`
+Group by 1</string>
+		<string>SELECT 
+a.`customer_id` as CustomerID,
+a.`email` as Email,
+CONCAT(a.`first_name`,"  ", a.`last_name`) as Name,
+r.num_rentals,
+a.`active` as ActiveUser
+FROM 
+activeUsers a JOIN rewardUser r on a.`customer_id` = r.`customer_id`</string>
+		<string>#Temp table of all active customers - purchase in 60 days 
+drop TEMPORARY table if exists activeUsers;
+create TEMPORARY table activeUsers 
+select 
+c.*,
+a.phone
+from 
+customer c 
+	JOIN address a on a.`address_id` = c.`address_id`
+where 
+	c.`active` = 1;
+# atleast 30 rentals 
+drop TEMPORARY table if exists rewardUser;
+create TEMPORARY table rewardUser
+select 
+r.`customer_id`,
+count(r.`rental_id`) as num_rentals,
+max(`rental_date`)
+
+from 
+rental r
+
+Group by 
+1
+
+Having num_rentals &gt;=30</string>
+		<string>#Temp table of all active customers - purchase in 60 days 
+drop TEMPORARY table if exists activeUsers;
+create TEMPORARY table activeUsers 
+select 
+c.*,
+a.phone
+from 
+customer c 
+	JOIN address a on a.`address_id` = c.`address_id`
+where 
+	c.`active` = 1
+
+
+# atleast 30 rentals 
+drop TEMPORARY table if exists rewardUser</string>
+		<string>drop TEMPORARY table if exists rewardUser;
+create TEMPORARY table rewardUser
+select 
+r.`customer_id`,
+count(r.`rental_id`) as num_rentals,
+max(`rental_date`)
+
+from 
+rental r
+
+Group by 
+1
+
+Having num_rentals &gt;=30</string>
+		<string>drop TEMPORARY table if exists rewardUser</string>
+		<string>drop TEMPORARY table if exists activeUsers;
+create TEMPORARY table activeUsers 
+select 
+c.*,
+a.phone
+from 
+customer c 
+	JOIN address a on a.`address_id` = c.`address_id`
+where 
+	c.`active` = 1</string>
+		<string>SELECT 
+a.`customer_id` as CustomerID,
+a.`email` as Email,
+CONCAT(a.`first_name`,"  ", a.`last_name`) as Name,
+r.num_rentals,
+c.`active` as ActiveUser
+FROM 
+activeUsers a JOIN rewardUser r on a.`customer_id` = r.`customer_id`</string>
+		<string>SELECT 
+a.`customer_id` as CustomerID,
+a.`email` as Email,
+CONCAT(a.`first_name`,"  ", a.`last_name`) as Name,
+r.num_rentals
+FROM 
+activeUsers a JOIN rewardUser r on a.`customer_id` = r.`customer_id`</string>
+		<string>SELECT 
+a.`customer_id` as CustomerID,
+a.`email` as Email,
+CONCAT(a.`first_name`,"  ", a.`last_name`) as Name
+FROM 
+activeUsers a JOIN rewardUser r on a.`customer_id` = r.`customer_id`</string>
+		<string>SELECT 
+a.`customer_id` as CustomerID,
+a.`email` as Email,
+CONCAT(a.`first_name`,"*", a.`last_name`) as Name
+FROM 
+activeUsers a JOIN rewardUser r on a.`customer_id` = r.`customer_id`</string>
+		<string>select 
+c.*,
+a.phone
+from 
+customer c 
+	JOIN address a on a.`address_id` = c.`address_id`
+where 
+	c.`active` = 1</string>
+		<string>create TEMPORARY table rewardUser
+select 
+r.`customer_id`,
+count(r.`rental_id`) as num_rentals,
+max(`rental_date`)
+
+from 
+rental r
+
+Group by 
+1
+
+Having num_rentals &gt;=30</string>
+		<string>select 
+r.`customer_id`,
+count(r.`rental_id`) as "No of Rentals",
+max(`rental_date`)
+
+from 
+rental r
+
+Group by 
+1
+
+Having "No of Rentals" &gt;=30</string>
+		<string>select 
+r.`customer_id`,
+count(r.`rental_id`) as "No of Rentals",
+max(`rental_date`)
+
+from 
+rental r
+
+Group by 
+1
+
+Having 2 &gt;=30</string>
+		<string>select 
+r.`customer_id`,
+count(r.`rental_id`) as "No of Rentals",
+max(`rental_date`)
+
+from 
+rental r
+
+Group by 
+1</string>
+		<string>select 
+r.`customer_id`,
+count(r.`rental_id`) as "No of Rentals",
+max(`rental_date`)
+
+from 
+rental r</string>
+		<string>select 
+r.`customer_id`,
+count(r.`rental_id`) as "No of Rentals"
+max(`rental_date`)
+
+from 
+rental r</string>
+	</array>
+	<key>rdbms_type</key>
+	<string>mysql</string>
+	<key>rdbms_version</key>
+	<string>5.6.38</string>
+	<key>version</key>
+	<integer>1</integer>
+</dict>
+</plist>

@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ContentFilters</key>
+	<dict/>
+	<key>auto_connect</key>
+	<true/>
+	<key>data</key>
+	<dict>
+		<key>connection</key>
+		<dict>
+			<key>database</key>
+			<string>sakila</string>
+			<key>host</key>
+			<string>127.0.0.1</string>
+			<key>kcid</key>
+			<string>-256907522875796347</string>
+			<key>name</key>
+			<string>Local MAMP</string>
+			<key>rdbms_type</key>
+			<string>mysql</string>
+			<key>sslCACertFileLocation</key>
+			<string></string>
+			<key>sslCACertFileLocationEnabled</key>
+			<integer>0</integer>
+			<key>sslCertificateFileLocation</key>
+			<string></string>
+			<key>sslCertificateFileLocationEnabled</key>
+			<integer>0</integer>
+			<key>sslKeyFileLocation</key>
+			<string></string>
+			<key>sslKeyFileLocationEnabled</key>
+			<integer>0</integer>
+			<key>type</key>
+			<string>SPTCPIPConnection</string>
+			<key>useSSL</key>
+			<integer>0</integer>
+			<key>user</key>
+			<string>root</string>
+		</dict>
+		<key>session</key>
+		<dict>
+			<key>connectionEncoding</key>
+			<string>utf8</string>
+			<key>contentFilter</key>
+			<dict/>
+			<key>contentPageNumber</key>
+			<integer>1</integer>
+			<key>contentSelection</key>
+			<data>
+			YnBsaXN0MDDUAQIDBAUGOTpYJHZlcnNpb25YJG9iamVjdHNZJGFy
+			Y2hpdmVyVCR0b3ASAAGGoK0HCBUWFxgZHSQoLDE2VSRudWxs0wkK
+			CwwQFFdOUy5rZXlzWk5TLm9iamVjdHNWJGNsYXNzow0OD4ACgAOA
+			BKMREhOABYAGgAiADFR0eXBlVHJvd3NUa2V5c18QJlNlbGVjdGlv
+			bkRldGFpbFR5cGVQcmltYXJ5S2V5ZWREZXRhaWxz0wkKCxobHKCg
+			gAfSHh8gIVokY2xhc3NuYW1lWCRjbGFzc2VzXxATTlNNdXRhYmxl
+			RGljdGlvbmFyeaMgIiNcTlNEaWN0aW9uYXJ5WE5TT2JqZWN00goL
+			JSehJoAJgAvSCykqK1lOUy5zdHJpbmeACldmaWxtX2lk0h4fLS5f
+			EA9OU011dGFibGVTdHJpbmejLS8wWE5TU3RyaW5nWE5TT2JqZWN0
+			0h4fMjNeTlNNdXRhYmxlQXJyYXmjMjQ1V05TQXJyYXlYTlNPYmpl
+			Y3TSHh8iN6IiOFhOU09iamVjdF8QD05TS2V5ZWRBcmNoaXZlctE7
+			PFRkYXRhgAEACAARABoAIwAtADIANwBFAEsAUgBaAGUAbABwAHIA
+			dAB2AHoAfAB+AIAAggCHAIwAkQC6AMEAwgDDAMUAygDVAN4A9AD4
+			AQUBDgETARUBFwEZAR4BKAEqATIBNwFJAU0BVgFfAWQBcwF3AX8B
+			iAGNAZABmQGrAa4BswAAAAAAAAIBAAAAAAAAAD0AAAAAAAAAAAAA
+			AAAAAAG1
+			</data>
+			<key>contentSortColIsAsc</key>
+			<true/>
+			<key>contentViewport</key>
+			<string>{{0, 0}, {1372, 802}}</string>
+			<key>isToolbarVisible</key>
+			<true/>
+			<key>queries</key>
+			<string>#Distinct Renters a Month 
+
+SELECT 
+left(r.`rental_date`,7) as "Rental Month", count(r.`rental_id`) as "Number of Rentals",
+count(DISTINCT r.`customer_id`) as "Unique Customers",
+count(r.`rental_id`)/COUNT(DISTINCT r.customer_id) as "Avg Rentals Per Customer"
+FROM 
+rental r
+GROUP BY 
+1
+ 
+#Distinct Films a Month  V1
+
+SELECT 
+left(r.`rental_date`,7) as "Rental Month", count(r.`rental_id`) as "Number of Rentals",
+count(DISTINCT i.`film_id`) as "Unique Films",
+count(r.`rental_id`)/COUNT(DISTINCT i.`film_id`) as "Avg Films Per Customer"
+FROM 
+rental r, `inventory` i
+WHERE 
+i.`inventory_id`=r.`inventory_id`
+GROUP BY 
+1
+
+#Distinct Films a Month  V1
+SELECT 
+distinct f.`title` as Title
+FROM 
+rental r, `inventory` i, film f
+WHERE 
+i.`inventory_id`=r.`inventory_id`
+AND
+i.`inventory_id` = f.`film_id`
+GROUP BY 
+1
+</string>
+			<key>table</key>
+			<string>film</string>
+			<key>view</key>
+			<string>SP_VIEW_CUSTOMQUERY</string>
+			<key>windowVerticalDividerPosition</key>
+			<real>293</real>
+		</dict>
+	</dict>
+	<key>encrypted</key>
+	<false/>
+	<key>format</key>
+	<string>connection</string>
+	<key>queryFavorites</key>
+	<array/>
+	<key>queryHistory</key>
+	<array>
+		<string>SELECT 
+distinct f.`title` as Title, count(r.`rental_id`)
+FROM 
+rental r, `inventory` i, film f</string>
+		<string>SELECT 
+distinct f.`title` as Title, select count(r.`rental_id`)
+FROM 
+rental r, `inventory` i, film f</string>
+		<string>SELECT 
+distinct f.`title` as Title
+FROM 
+rental r, `inventory` i, film f
+WHERE 
+i.`inventory_id`=r.`inventory_id`
+AND
+i.`inventory_id` = f.`film_id`
+GROUP BY 
+1</string>
+		<string>SELECT 
+distinct f.`title` as Title
+FROM 
+rental r, `inventory` i, film f
+WHERE 
+i.`inventory_id`=r.`inventory_id`
+AND
+i.`inventory_id` = f.`film_id`
+GROUP BY 
+2</string>
+		<string>SELECT 
+left(r.`rental_date`,7) as "Rental Month", count(r.`rental_id`) as "Number of Rentals",
+count(DISTINCT i.`film_id`) as "Unique Films",
+count(r.`rental_id`)/COUNT(DISTINCT i.`film_id`) as "Avg Films Per Customer"
+FROM 
+rental r, `inventory` i
+WHERE 
+i.`inventory_id`=r.`inventory_id`
+GROUP BY 
+1</string>
+		<string>SELECT 
+left(r.`rental_date`,7) as "Rental Month",
+(distinct f.`title`) as Title
+FROM 
+rental r, `inventory` i, film f
+WHERE 
+i.`inventory_id`=r.`inventory_id`
+AND
+i.`inventory_id` = f.`film_id`
+GROUP BY 
+2</string>
+		<string>#Distinct Films a Month  V1
+SELECT 
+left(r.`rental_date`,7) as "Rental Month",
+DISTINCT (f.`title`) as Title
+FROM 
+rental r, `inventory` i, film f
+WHERE 
+i.`inventory_id`=r.`inventory_id`
+AND
+i.`inventory_id` = f.`film_id`
+GROUP BY 
+2</string>
+		<string>#Distinct Films a Month  V1
+SELECT 
+left(r.`rental_date`,7) as "Rental Month",
+DISTINCT f.`title`
+FROM 
+rental r, `inventory` i, film f
+WHERE 
+i.`inventory_id`=r.`inventory_id`
+AND
+i.`inventory_id` = f.`film_id`
+GROUP BY 
+2</string>
+		<string>SELECT 
+left(r.`rental_date`,7) as "Rental Month", count(r.`rental_id`) as "Number of Rentals",
+count(DISTINCT i.`film_id`) as "Unique Films"
+count(r.`rental_id`)/COUNT(DISTINCT i.`film_id`) as "Avg Films Per Customer"
+FROM 
+rental r, `inventory` i
+WHERE 
+i.`inventory_id`=r.`inventory_id`
+GROUP BY 
+1</string>
+		<string>SELECT 
+left(r.`rental_date`,7) as "Rental Month", count(r.`rental_id`) as "Number of Rentals",
+count(DISTINCT i.`film_id`) as "Unique Films"
+FROM 
+rental r, `inventory` i
+WHERE 
+i.`inventory_id`=r.`inventory_id`
+GROUP BY 
+1</string>
+		<string>SELECT 
+left(r.`rental_date`,7) as "Rental Month", count(r.`rental_id`) as "Number of Rentals",
+count(DISTINCT r.`customer_id`) as "Unique Customers",
+count(r.`rental_id`)/COUNT(DISTINCT r.customer_id) as "Avg Rentals Per Customer"
+FROM 
+rental r
+GROUP BY 
+1</string>
+		<string>SELECT 
+left(r.`rental_date`,7) as "Rental Month", count(r.`rental_id`) as "Number of Rentals",
+count(DISTINCT r.`customer_id`) as "Unique Customers",
+count(r.`rental_id`)/COUNT(DISTINCT r.customer_id)
+FROM 
+rental r
+GROUP BY 
+1</string>
+		<string>SELECT 
+left(r.`rental_date`,7) as "Rental Month", count(r.`rental_id`) as "Number of Rentals"
+FROM 
+rental r
+GROUP BY 
+1</string>
+		<string>SELECT 
+left(r.`rental_date`,7) as "Rental Month", count(r.`rental_id') as "Number of Rentals"
+FROM 
+rental r
+GROUP BY 
+1</string>
+		<string>SELECT 
+left(r.`rental_date`,7) as "Rental Month", count(r.`rental_id) as "Number of Rentals"
+FROM 
+rental r
+GROUP BY 
+1</string>
+		<string>SELECT 
+left(r.`rental_date`,7) as "Rental Month", count(r.`customer_id`) as "Number of Rentals"
+FROM 
+rental r
+GROUP BY 
+1</string>
+		<string>SELECT 
+left(r.`rental_date`,7) as "Rental Month", count(r.`customer_id`)
+FROM 
+rental r
+GROUP BY 
+1</string>
+		<string>SELECT 
+left(r.`rental_date`,7) as "Rental Month", count(r.`customer_id`)
+FROM 
+rental r
+GROUP BY 
+r.`customer_id`</string>
+		<string>SELECT 
+left(r.`rental_date`,7) as "Rental Month", count(r.`customer_id`)
+FROM 
+rental r</string>
+		<string>SELECT 
+left(r.`rental_date`,7)
+FROM 
+rental r</string>
+	</array>
+	<key>rdbms_type</key>
+	<string>mysql</string>
+	<key>rdbms_version</key>
+	<string>5.6.38</string>
+	<key>version</key>
+	<integer>1</integer>
+</dict>
+</plist>

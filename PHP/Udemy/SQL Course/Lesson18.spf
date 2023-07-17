@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ContentFilters</key>
+	<dict/>
+	<key>auto_connect</key>
+	<true/>
+	<key>data</key>
+	<dict>
+		<key>connection</key>
+		<dict>
+			<key>database</key>
+			<string>sakila</string>
+			<key>host</key>
+			<string>127.0.0.1</string>
+			<key>kcid</key>
+			<string>-256907522875796347</string>
+			<key>name</key>
+			<string>Local MAMP</string>
+			<key>rdbms_type</key>
+			<string>mysql</string>
+			<key>sslCACertFileLocation</key>
+			<string></string>
+			<key>sslCACertFileLocationEnabled</key>
+			<integer>0</integer>
+			<key>sslCertificateFileLocation</key>
+			<string></string>
+			<key>sslCertificateFileLocationEnabled</key>
+			<integer>0</integer>
+			<key>sslKeyFileLocation</key>
+			<string></string>
+			<key>sslKeyFileLocationEnabled</key>
+			<integer>0</integer>
+			<key>type</key>
+			<string>SPTCPIPConnection</string>
+			<key>useSSL</key>
+			<integer>0</integer>
+			<key>user</key>
+			<string>root</string>
+		</dict>
+		<key>session</key>
+		<dict>
+			<key>connectionEncoding</key>
+			<string>utf8</string>
+			<key>contentPageNumber</key>
+			<integer>1</integer>
+			<key>contentSelection</key>
+			<data>
+			YnBsaXN0MDDUAQIDBAUGJSZYJHZlcnNpb25YJG9iamVjdHNZJGFy
+			Y2hpdmVyVCR0b3ASAAGGoKgHCBMUFRYaIVUkbnVsbNMJCgsMDxJX
+			TlMua2V5c1pOUy5vYmplY3RzViRjbGFzc6INDoACgAOiEBGABIAF
+			gAdUdHlwZVRyb3dzXxAdU2VsZWN0aW9uRGV0YWlsVHlwZU5TSW5k
+			ZXhTZXTSFwsYGVxOU1JhbmdlQ291bnQQAIAG0hscHR5aJGNsYXNz
+			bmFtZVgkY2xhc3Nlc1pOU0luZGV4U2V0oh8gWk5TSW5kZXhTZXRY
+			TlNPYmplY3TSGxwiI1xOU0RpY3Rpb25hcnmiIiRYTlNPYmplY3Rf
+			EA9OU0tleWVkQXJjaGl2ZXLRJyhUZGF0YYABAAgAEQAaACMALQAy
+			ADcAQABGAE0AVQBgAGcAagBsAG4AcQBzAHUAdwB8AIEAoQCmALMA
+			tQC3ALwAxwDQANsA3gDpAPIA9wEEAQcBEAEiASUBKgAAAAAAAAIB
+			AAAAAAAAACkAAAAAAAAAAAAAAAAAAAEs
+			</data>
+			<key>contentSortColIsAsc</key>
+			<true/>
+			<key>contentViewport</key>
+			<string>{{0, 0}, {694, 448}}</string>
+			<key>isToolbarVisible</key>
+			<true/>
+			<key>queries</key>
+			<string>#How Many rentals Each Month 
+
+</string>
+			<key>view</key>
+			<string>SP_VIEW_CUSTOMQUERY</string>
+			<key>windowVerticalDividerPosition</key>
+			<real>293</real>
+		</dict>
+	</dict>
+	<key>encrypted</key>
+	<false/>
+	<key>format</key>
+	<string>connection</string>
+	<key>queryFavorites</key>
+	<array/>
+	<key>queryHistory</key>
+	<array>
+		<string>select 
+f.title as "Film Titel", count(r.rental_id), f.`rental_rate`, count(r.`rental_id`) * f.`rental_rate` as Revenue
+from 
+rental r, inventory i, film f
+where 
+r.inventory_id = i.inventory_id
+AND
+f.film_id = i.film_id
+GROUP BY
+f.title
+ORDER BY 
+count(2) desc</string>
+		<string>select 
+f.title as "Film Titel", count(r.rental_id) * f.`rental_rate` as Revenue
+from 
+rental r, inventory i, film f
+where 
+r.inventory_id = i.inventory_id
+AND
+f.film_id = i.film_id
+GROUP BY
+f.title
+ORDER BY 
+count(2) desc</string>
+		<string>select 
+f.title, count(r.rental_id)
+from 
+rental r, inventory i, film f
+where 
+r.inventory_id = i.inventory_id
+AND
+f.film_id = i.film_id
+GROUP BY
+f.title
+ORDER BY 
+count(2) desc</string>
+		<string>select 
+f.title, count(r.rental_id)
+from 
+rental r, inventory i, film f
+where 
+r.inventory_id = i.inventory_id
+AND
+f.film_id = i.film_id
+GROUP BY
+f.title
+ORDER BY 
+count(2) asc</string>
+		<string>select sum(payment_as_principal) from res_payment where payment_type != 'Forclosure Payment'</string>
+		<string>select sum(payment_as_principal) from res_payment where payment_type = 'EMI payment'</string>
+		<string>select count(id) from `88e_bill_histories`</string>
+		<string>select payment_type, sum(payment_as_principal) from res_payment
+WHERE payment_type &lt;&gt; "Forclosure Payment"
+group by payment_type</string>
+		<string>select sum(payment_as_principal) from res_payment</string>
+		<string>select * from res_payment</string>
+		<string>select sum(payment_as_principal) from res_payment where payment_type = "EMI payment"</string>
+		<string>select sum(payment_as_principal) from payment_res where payment_type = "EMI payment"</string>
+		<string>SELECT id primary_key,
+          entity_id,
+          customer_id,
+          loan_id,
+          inst_number,
+          emi_status_id,
+          'Last payment date null for all loan where emi status id is not 1,3,4'
+             comment,
+          'Installment_fip' table_name,
+          'sttash_website_LIVE' schema_name,
+          current_date() report_date
+     FROM sttash_website_LIVE.installment_fip
+    WHERE     customer_facing = 1
+          AND inst_status = 1
+          AND is_delete = 0
+          AND last_paying_date IS NULL
+          AND emi_status_id IN (2,
+                                10,
+                                11,
+                                6,
+                                5,
+                                7,
+                                8)
+   UNION ALL
+   ## Last Paying date is null in installment pif 
+
+
+   SELECT id primary_key,
+          entity_id,
+          customer_id,
+          loan_id,
+          inst_number,
+          emi_status_id,
+          'Last payment date null for all loan where emi status id is not 1,3,4'
+             comment,
+          'Installment_pif' table_name,
+          'sttash_website_LIVE' schema_name,
+          current_date() report_date
+     FROM sttash_website_LIVE.installment_pif
+    WHERE     customer_facing = 1
+          AND inst_status = 1
+          AND is_delete = 0
+          AND last_paying_date IS NULL
+          AND emi_status_id IN (2,
+                                10,
+                                11,
+                                6,
+                                5,
+                                7,
+                                8)
+   UNION ALL
+   ## installment date starts before disbursal date
+
+
+   SELECT ifp.id primary_key,
+          ifp.entity_id,
+          sl.customer_id,
+          sl.id loan_id,
+          ifp.inst_number,
+          ifp.emi_status_id,
+          concat(
+             'loan_disbursal_date -',
+             sl.loan_disbursal_date,
+             ' first_inst_date',
+             (CASE WHEN ifp.inst_number = 1 THEN inst_date END),
+             ' loan_status-',
+             sl.loan_status,
+             ' difference_in date',
+             (timestampdiff(day,
+                            (CASE WHEN inst_number = 1 THEN inst_date END),
+                            sl.loan_disbursal_date)),
+             ' Installment date starts before disbursal date')
+             comment,
+          'installment_fip' table_name,
+          'sttash_website_LIVE' schema_name,
+          current_date() report_date
+     FROM sttash_website_LIVE.installment_fip ifp
+          LEFT JOIN sttash_website_LIVE.st_loan sl ON sl.id = ifp.loan_id
+          LEFT JOIN Data_Analytics.base_loan_tab blt
+             ON blt.loan_id = ifp.loan_id
+    WHERE     (CASE WHEN inst_number = 1 THEN inst_date END) &lt;
+                 sl.loan_disbursal_date
+          AND sl.customer_id NOT IN (SELECT customer_id
+                                       FROM sttash_website_LIVE.st_test_leads)
+          AND sl.loan_disbursal_date IS NOT NULL
+          #and ifp.customer_facing = 1
+          AND ifp.is_delete = 0
+          AND ifp.inst_status = 1
+   UNION ALL
+   ## Paid in st_emi but not paid in installment pif
+   SELECT pif.id primary_key,
+          pif.entity_id,
+          se.customer_id,
+          se.loan_id,
+          se.sub_emi_id inst_number,
+          se.emi_status_id,
+          concat('Paid in St_emi but status in installment_pif is 1,3,4,6',
+                 'st_emi emi_status_id',
+                 se.emi_status_id,
+                 'installment_pif',
+                 pif.emi_status_id)
+             comment,
+          'installment_pif' table_name,
+          'sttash_website_LIVE' schema_name,
+          current_date() report_date
+     FROM sttash_website_LIVE.st_emi se
+          JOIN sttash_website_LIVE.installment_pif pif
+             ON pif.loan_id = se.loan_id AND se.sub_emi_id = pif.inst_number
+    WHERE     pif.customer_facing = 1
+          AND pif.inst_status = 1
+          AND pif.is_delete = 0
+          AND se.emi_status_id = 2
+          AND pif.emi_status_id IN (1,
+                                    3,
+                                    4,
+                                    6)
+   UNION ALL
+   ### paid in st_emi but not paid in installment fip
+
+   
+   SELECT pif.id primary_key,
+          pif.entity_id,
+          se.customer_id,
+          se.loan_id,
+          se.sub_emi_id inst_number,
+          se.emi_status_id,
+          concat('Paid in St_emi but status in installment_fip is 1,3,4,6',
+                 'st_emi emi_status_id',
+                 se.emi_status_id,
+                 'installment_fip',
+                 pif.emi_status_id)
+             comment,
+          'installment_fip' table_name,
+          'sttash_website_LIVE' schema_name,
+          current_date() report_date
+     FROM sttash_website_LIVE.st_emi se
+          JOIN sttash_website_LIVE.installment_fip pif
+             ON pif.loan_id = se.loan_id AND se.sub_emi_id = pif.inst_number
+    WHERE     pif.customer_facing = 1
+          AND pif.inst_status = 1
+          AND pif.is_delete = 0
+          AND se.emi_status_id = 2
+          AND pif.emi_status_id IN (1,
+                                    3,
+                                    4,
+                                    6)</string>
+		<string>set @last_month='2019-09-30';
+SELECT se.customer_id,se.loan_id,se.inst_amount,se.inst_principal,se.inst_interest,se.inst_date AS emi_date
+, se.received_principal
+, se.received_interest
+, se.received_fee
+, se.received_extra_charges
+, se.last_paying_date
+,ses.emi_status
+ FROM installment_pif AS se 
+ LEFT JOIN st_emi_status AS ses ON ses.id = se.emi_status_id 
+  LEFT JOIN st_loan sl ON se.loan_id = sl.id
+  WHERE customer_facing = 1 AND is_delete = 0 AND inst_status = 1
+  ##AND DATE(sl.loan_disbursal_date) &lt;= '2019-10-31'
+  AND DATE(sl.loan_disbursal_date) &lt;= @last_month</string>
+		<string>SELECT 
+    sl.id AS loan_id,
+    sl.customer_id,
+    sl.approved_amount AS disbursal_amount,
+    sl.approved_tenure AS tenure,
+    sl.approved_rate AS roi,sl.product_code,
+    DATE(sl.loan_disbursal_date) AS loan_disbursal_date,
+    sls.status_type,
+    scd.company_name,scd.salary,cs.score,sta.state_name,
+    ce.company_name,sl.utm_source,fad.dbr,scd.pan_number,sl.loan_creation_date
+FROM
+    st_loan sl
+    LEFT JOIN st_customer_detail AS scd ON scd.id = sl.customer_id
+    LEFT JOIN cibil_scoreList AS cs ON cs.id = (SELECT MAX(id) FROM cibil_scoreList 
+        WHERE customer_id = sl.customer_id AND scoreCardName=04)
+LEFT JOIN st_customer_address AS sca ON sca.user_id = sl.customer_id AND sca.address_id = 1
+    LEFT JOIN st_state AS sta ON sta.id = sca.state_id
+    LEFT JOIN st_loan_status AS sls ON sls.id= sl.loan_status
+    LEFT JOIN loan_disbursed_modes AS ldm ON sl.id = ldm.loan_id
+    LEFT JOIN company_entity AS ce ON ce.id=ldm.company
+    LEFT JOIN foir_application_data AS fad ON fad.loan_id = sl.id
+    
+WHERE
+    sl.loan_disbursal_date IS NOT NULL</string>
+		<string>SELECT 
+    sl.id AS loan_id,
+    sl.customer_id,
+    sl.approved_amount AS disbursal_amount,
+    sl.approved_tenure AS tenure,
+    sl.approved_rate AS roi,sl.product_code,
+    DATE(sl.loan_disbursal_date) AS loan_disbursal_date,
+    sls.status_type,
+    scd.company_name,scd.salary,cs.score,sta.state_name,
+    ce.company_name,sl.utm_source,fad.dbr,scd.pan_number,sl.loan_creation_date
+FROM
+    st_loan sl
+    LEFT JOIN st_customer_detail AS scd ON scd.id = sl.customer_id
+    LEFT JOIN cibil_scoreList AS cs ON cs.id = (SELECT MAX(id) FROM cibil_scoreList 
+        WHERE customer_id = sl.customer_id AND scoreCardName=04)
+LEFT JOIN st_customer_address AS sca ON sca.user_id = sl.customer_id AND sca.address_id = 1
+    LEFT JOIN st_state AS sta ON sta.id = sca.state_id
+    LEFT JOIN st_loan_status AS sls ON sls.id= sl.loan_status
+    LEFT JOIN loan_disbursed_modes AS ldm ON sl.id = ldm.loan_id
+    LEFT JOIN company_entity AS ce ON ce.id=ldm.company
+    LEFT JOIN foir_application_data AS fad ON fad.loan_id = sl.id
+    
+WHERE
+    sl.loan_disbursal_date IS NOT NULL;
+set @last_month='2019-09-30'</string>
+		<string>-------------- IFMR --Data to be Provided to Finance Payments------------
+
+
+SELECT 
+    sl.id AS loan_id,
+    sl.customer_id,
+    sl.approved_amount AS disbursal_amount,
+    sl.approved_tenure AS tenure,
+    sl.approved_rate AS roi,sl.product_code,
+    DATE(sl.loan_disbursal_date) AS loan_disbursal_date,
+    sls.status_type,
+    scd.company_name,scd.salary,cs.score,sta.state_name,
+    ce.company_name,sl.utm_source,fad.dbr,scd.pan_number,sl.loan_creation_date
+FROM
+    st_loan sl
+    LEFT JOIN st_customer_detail AS scd ON scd.id = sl.customer_id
+    LEFT JOIN cibil_scoreList AS cs ON cs.id = (SELECT MAX(id) FROM cibil_scoreList 
+        WHERE customer_id = sl.customer_id AND scoreCardName=04)
+LEFT JOIN st_customer_address AS sca ON sca.user_id = sl.customer_id AND sca.address_id = 1
+    LEFT JOIN st_state AS sta ON sta.id = sca.state_id
+    LEFT JOIN st_loan_status AS sls ON sls.id= sl.loan_status
+    LEFT JOIN loan_disbursed_modes AS ldm ON sl.id = ldm.loan_id
+    LEFT JOIN company_entity AS ce ON ce.id=ldm.company
+    LEFT JOIN foir_application_data AS fad ON fad.loan_id = sl.id
+    
+WHERE
+    sl.loan_disbursal_date IS NOT NULL</string>
+		<string>select * from `sms_instance` where send_to = 9986917787 and DATE(date_sent) = "2019-12-22"</string>
+		<string>select * from `sms_instance` where send_to = 9986917787 and date_sent = "2019-12-22"</string>
+		<string>select count(sms_instance_id) from sms_instance where is_sent = 1</string>
+	</array>
+	<key>rdbms_type</key>
+	<string>mysql</string>
+	<key>rdbms_version</key>
+	<string>5.6.38</string>
+	<key>version</key>
+	<integer>1</integer>
+</dict>
+</plist>
